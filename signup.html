@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Delights - Login & Register</title>
+    <!-- Google Fonts for premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background cake circles */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(20px);
+            animation: float 6s infinite ease-in-out;
+        }
+        body::before {
+            background: #ffb3c1;
+            top: -10%;
+            left: -10%;
+        }
+        body::after {
+            background: #ffe5ec;
+            bottom: -10%;
+            right: -10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* Container with Glassmorphism */
+        .container {
+            position: relative;
+            width: 400px;
+            max-width: 90%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .brand-logo {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #654321; /* Chocolate Color */
+            margin-bottom: 5px;
+        }
+
+        .brand-tagline {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #ff5c8a;
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Form styling */
+        .form-box {
+            display: none;
+        }
+
+        .form-box.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #4a321a;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 15px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            outline: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #ff5c8a;
+            box-shadow: 0 0 10px rgba(255, 92, 138, 0.2);
+        }
+
+        /* Dynamic Notification Message Styling */
+        .alert-msg {
+            display: none;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: fadeIn 0.4s ease;
+        }
+        .alert-success {
+            background-color: rgba(212, 239, 223, 0.9);
+            color: #196f3d;
+            border: 1px solid #2ecc71;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #ff5c8a, #ff7b9f);
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 92, 138, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(45deg, #e04b77, #ff5c8a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 92, 138, 0.6);
+        }
+
+        /* Links */
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .switch-text a {
+            color: #ff5c8a;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .switch-text a:hover {
+            text-decoration: underline;
+            color: #e04b77;
+        }
+
+        .forgot-pass {
+            text-align: right;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
+        .forgot-pass a {
+            font-size: 0.8rem;
+            color: #654321;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cake Shop Branding -->
+        <div class="brand-logo">🍰 Sweet Delights</div>
+        <div class="brand-tagline">Baking your dreams come true</div>
+
+        <!-- Notification Alert Box (Dono forms ke liye common) -->
+        <div class="alert-msg alert-success" id="alertBox"></div>
+
+        <!-- LOGIN FORM -->
+        <div class="form-box active" id="loginForm">
+            <h2>Welcome Back!</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="forgot-pass">
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-submit">Login & Order</button>
+                <div class="switch-text">
+                    New to the family? <a href="#" onclick="toggleForm('registerForm')">Register Here</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="form-box" id="registerForm">
+            <h2>Create Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Create Password" required>
+                </div>
+                <button type="submit" class="btn-submit">Join Sweet Club</button>
+                <div class="switch-text">
+                    Already have an account? <a href="#" onclick="toggleForm('loginForm')">Login Here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript For Confirmation Alerts & Redirection -->
+    <script>
+        const alertBox = document.getElementById('alertBox');
+
+        // Form switch animation logic
+        function toggleForm(formId) {
+            // Naye form par switch karte waqt purana alert message hide karne ke liye
+            alertBox.style.display = 'none'; 
+            
+            document.querySelectorAll('.form-box').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById(formId).classList.add('active');
+        }
+
+        // 1. REGISTER CONFIRMATION LOGIC
+        function handleRegister(event) {
+            event.preventDefault(); // Default submit refresh rokne ke liye
+            
+            // Custom confirmation text setting
+            alertBox.innerText = "✨ Registration Successful! Apna account create ho chuka hai.";
+            alertBox.style.display = 'block';
+            
+            // Inputs clear karna
+            event.target.reset(); 
+            
+            // thode delay ke baad automatic login screen par bhej dega
+            setTimeout(() => {
+                toggleForm('loginForm');
+            }, 2000); // 2 Seconds baad login box open hoga
+        }
+
+        // 2. LOGIN CONFIRMATION LOGIC
+        function handleLogin(event) {
+            event.preventDefault(); // Default submit page link ko hold karega
+            
+            alertBox.innerText = "🎉 Login Successful! Aapka login safaltapurvak ho chuka hai.";
+            alertBox.style.display = 'block';
+            
+            // 1.5 seconds ka window dekar message check karwane ke baad redirect karega
+            setTimeout(() => {
+                window.location.href = "index.html"; 
+            }, 1500); 
+        }
+    </script>
+</body>
+</html>

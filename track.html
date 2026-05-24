@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Creations - Live Order Tracking</title>
+    <style>
+        :root {
+            --primary-pastel: #ffd3b6;
+            --secondary-pastel: #ffaaa5;
+            --accent-pink: #ff8b94;
+            --cream-bg: #fffbf7;
+            --dark-chocolate: #4a2c2a;
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --card-shadow: 0 8px 32px 0 rgba(223, 180, 180, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #fff5f5 0%, #fffbf7 100%); color: var(--dark-chocolate); min-height: 100vh; display: flex; flex-direction: column; }
+        
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border);
+            z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+        }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo { font-size: 24px; font-weight: bold; color: var(--dark-chocolate); text-transform: uppercase; letter-spacing: 2px; }
+        .logo span { color: var(--accent-pink); }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links li a { text-decoration: none; color: var(--dark-chocolate); font-weight: 600; font-size: 16px; padding: 8px 16px; border-radius: 20px; transition: 0.3s; }
+        .nav-links li a:hover, .nav-links li a.active { background: var(--accent-pink); color: white; }
+
+        .page { padding: 120px 5% 60px 5%; max-width: 700px; margin: 0 auto; width: 100%; }
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(8px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 30px; box-shadow: var(--card-shadow); text-align: center; }
+        
+        h2 { margin-bottom: 10px; font-weight: 700; }
+        h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent-pink); margin: 10px auto 20px auto; border-radius: 2px; }
+
+        .search-box { display: flex; gap: 10px; margin-bottom: 30px; }
+        .search-box input { flex: 1; padding: 12px 20px; border-radius: 30px; border: 1px solid var(--glass-border); outline: none; font-size: 16px; }
+        .btn { padding: 12px 25px; background: var(--accent-pink); color: white; font-weight: bold; border-radius: 30px; border: none; cursor: pointer; transition: 0.3s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 139, 148, 0.4); }
+
+        /* Tracking Timeline Styling */
+        .timeline { display: flex; justify-content: space-between; position: relative; margin: 40px 0 20px 0; padding-top: 10px; }
+        .timeline::before { content: ''; position: absolute; top: 25px; left: 5%; width: 90%; height: 4px; background: #ddd; z-index: 1; }
+        .timeline-progress { position: absolute; top: 25px; left: 5%; height: 4px; background: #27ae60; z-index: 1; transition: width 0.5s ease; width: 0%; }
+        
+        .step { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 25%; }
+        .step .icon { width: 35px; height: 35px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; color: #7f8c8d; border: 3px solid #fff; transition: 0.3s; }
+        .step .text { font-size: 12px; font-weight: 600; margin-top: 8px; color: #7f8c8d; }
+        
+        .step.active .icon { background: var(--accent-pink); color: white; }
+        .step.active .text { color: var(--accent-pink); }
+        .step.completed .icon { background: #27ae60; color: white; }
+        .step.completed .text { color: #27ae60; }
+
+        .order-details { text-align: left; background: rgba(255,255,255,0.5); padding: 20px; border-radius: 16px; margin-top: 20px; border: 1px solid #ffeae8; display: none; }
+        .order-details p { margin-bottom: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-area">
+            <div class="logo">🎂 Sweet<span>Creations</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="studio.html">Cake Studio</a></li>
+            <li><a href="track.html" class="active">Track Order</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <div class="glass-card">
+            <h2>Track Your Cake Live</h2>
+            <p style="color: #7d6361; margin-bottom: 20px;">Enter your Order ID to see how close your cake is to your doorstep.</p>
+            
+            <div class="search-box">
+                <input type="text" id="orderIdInput" placeholder="e.g., ORD-1234">
+                <button class="btn" onclick="trackOrder()">Track Status</button>
+            </div>
+
+            <div id="trackingTimelineSection" style="display: none;">
+                <h3 id="liveStatusHeader" style="color: var(--dark-chocolate); margin-bottom: 10px;"></h3>
+                <div class="timeline">
+                    <div class="timeline-progress" id="progressBar"></div>
+                    <div class="step" id="step-pending">
+                        <div class="icon">1</div><div class="text">Ordered / COD</div>
+                    </div>
+                    <div class="step" id="step-baking">
+                        <div class="icon">2</div><div class="text">Baking 🥣</div>
+                    </div>
+                    <div class="step" id="step-dispatched">
+                        <div class="icon">3</div><div class="text">Dispatched 🚚</div>
+                    </div>
+                    <div class="step" id="step-delivered">
+                        <div class="icon">4</div><div class="text">Delivered ✨</div>
+                    </div>
+                </div>
+
+                <div class="order-details" id="orderDetailsDiv"></div>
+            </div>
+            <p id="errorMsg" style="color: #e74c3c; display: none; font-weight: 600;"></p>
+        </div>
+    </div>
+
+    <script>
+        function trackOrder() {
+            const searchId = document.getElementById('orderIdInput').value.trim().toUpperCase();
+            const orders = JSON.parse(localStorage.getItem('customOrders')) || [];
+            const foundOrder = orders.find(o => o.id === searchId || `#${o.id}` === searchId);
+
+            const timelineSection = document.getElementById('trackingTimelineSection');
+            const errorMsg = document.getElementById('errorMsg');
+            const orderDetails = document.getElementById('orderDetailsDiv');
+
+            if (!foundOrder) {
+                timelineSection.style.display = "none";
+                errorMsg.style.display = "block";
+                errorMsg.innerText = "❌ No active order found with this ID!";
+                return;
+            }
+
+            errorMsg.style.display = "none";
+            timelineSection.style.display = "block";
+            orderDetails.style.display = "block";
+
+            // Status string header injection
+            document.getElementById('liveStatusHeader').innerText = `Current Status: ${foundOrder.deliveryStatus}`;
+
+            // Reset step classes
+            const steps = ['pending', 'baking', 'dispatched', 'delivered'];
+            steps.forEach(s => document.getElementById(`step-${s}`).className = 'step');
+            
+            const progress = document.getElementById('progressBar');
+            
+            // Core live logical status mapping
+            let status = foundOrder.deliveryStatus;
+            if (status === "Cash Pending") {
+                document.getElementById('step-pending').className = 'step active';
+                progress.style.width = "0%";
+            } else if (status === "Baking") {
+                document.getElementById('step-pending').className = 'step completed';
+                document.getElementById('step-baking').className = 'step active';
+                progress.style.width = "33%";
+            } else if (status === "Dispatched") {
+                document.getElementById('step-pending').className = 'step completed';
+                document.getElementById('step-baking').className = 'step completed';
+                document.getElementById('step-dispatched').className = 'step active';
+                progress.style.width = "66%";
+            } else if (status === "Delivered") {
+                document.getElementById('step-pending').className = 'step completed';
+                document.getElementById('step-baking').className = 'step completed';
+                document.getElementById('step-dispatched').className = 'step completed';
+                document.getElementById('step-delivered').className = 'step completed';
+                progress.style.width = "90%";
+            }
+
+            // Info rendering logs block
+            orderDetails.innerHTML = `
+                <p><strong>Item Details:</strong> 🍰 ${foundOrder.flavor}</p>
+                <p><strong>Specifications:</strong> ${foundOrder.tiers} | ${foundOrder.topping}</p>
+                <p><strong>Total Price Paid:</strong> ₹${foundOrder.price}</p>
+                <p><strong>Payment Method:</strong> ${foundOrder.paymentMethod}</p>
+                <p><strong>Booking Timestamp:</strong> <small>${foundOrder.orderTime}</small></p>
+                ${foundOrder.deliveryTime !== '-' ? `<p style="color:#27ae60;"><strong>Delivered On:</strong> ${foundOrder.deliveryTime}</p>` : ''}
+            `;
+        }
+
+        // Auto track if parameter is present in URL
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const idParam = urlParams.get('id');
+            if(idParam) {
+                document.getElementById('orderIdInput').value = idParam;
+                trackOrder();
+            }
+        }
+    </script>
+</body>
+</html>

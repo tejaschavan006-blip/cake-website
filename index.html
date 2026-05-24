@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Creations - Home</title>
+    <style>
+        /* --- COMMON & CORE LAYOUT STYLES --- */
+        :root {
+            --primary-pastel: #ffd3b6;
+            --secondary-pastel: #ffaaa5;
+            --accent-pink: #ff8b94;
+            --cream-bg: #fffbf7;
+            --dark-chocolate: #4a2c2a;
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --card-shadow: 0 8px 32px 0 rgba(223, 180, 180, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff5f5 0%, #fffbf7 50%, #f7f1eb 100%);
+            color: var(--dark-chocolate);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Interactive Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--dark-chocolate);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            height: 40px; 
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .logo:hover img {
+            transform: rotate(360deg);
+        }
+
+        .logo span { color: var(--accent-pink); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--dark-chocolate);
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background: var(--accent-pink);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 139, 148, 0.4);
+        }
+
+        .page {
+            padding: 140px 5% 60px 5%;
+            min-height: calc(100vh - 80px);
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(223, 180, 180, 0.4);
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-pink);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        h2:hover::after {
+            width: 100px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--accent-pink);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(255, 139, 148, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 28px rgba(255, 139, 148, 0.6);
+        }
+
+        footer {
+            background: var(--dark-chocolate);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 14px;
+            z-index: 1;
+        }
+
+        .admin-secret-link {
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            margin-left: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .admin-secret-link:hover {
+            color: var(--accent-pink);
+        }
+
+        /* --- SPECIFIC HOME HERO STYLES --- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) { 
+            .hero { grid-template-columns: 1fr; text-align: center; } 
+            .page { padding-top: 100px; }
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #61403e;
+        }
+        
+        .greeting-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--primary-pastel);
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 15px;
+            animation: fadeIn 1s ease;
+        }
+
+        .main-cake-preview {
+            width: 85%;
+            max-width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: var(--primary-pastel);
+            padding: 15px;
+            animation: float 4s ease-in-out infinite;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 170, 165, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .main-cake-preview:hover {
+            animation-play-state: paused;
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .main-cake-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .step-card { text-align: center; padding: 30px; }
+        
+        .step-icon { 
+            margin-bottom: 15px; 
+            display: flex;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .step-card:hover .step-icon {
+            transform: scale(1.2) rotate(-5deg);
+        }
+        
+        .step-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">
+            <img src="https://i.postimg.cc/qBFQRWq9/Chat-GPT-Image-May-21-2026-04-30-15-PM.png" alt="Sweet Creations Logo"> 
+            Sweet<span>Creations</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="studio.html">Cake Studio</a></li>
+            <li><a href="about.html">About & Contact</a></li>
+            <li><a href="track.html">Track Order</a></li>
+            <li><a href="signup.html">Signup</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <div class="hero">
+            <div class="hero-text">
+                <div class="greeting-badge" id="welcome-badge">Welcome! ✨</div>
+                <h1>Har Celebration Ke Liye <br><span style="color: var(--accent-pink)">Perfect Custom Cake</span></h1>
+                <p>Apni pasand ka flavor choose karein, layers customize karein ya apna khud ka exclusive design upload karke order karein. Fresh aur 100% tasty cakes.</p>
+                <a href="studio.html" class="btn">Start Designing Now ✨</a>
+            </div>
+            <div class="hero-image">
+                <div class="main-cake-preview">
+                    <img src="https://i.postimg.cc/cJbyLXnM/custom-cake.jpg" alt="Featured Custom Cake">
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 80px;">How It Works?</h2>
+        <div class="steps-container">
+            <div class="glass-card step-card">
+                <div class="step-icon">
+                    <img src="https://i.postimg.cc/P5D2wy9w/choose-design.webp" alt="Choose Design">
+                </div>
+                <h3>1. Choose Design</h3>
+                <p>Select your favorite layout from our modern interactive studio or gallery.</p>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-icon">
+                    <img src="https://i.postimg.cc/P5D2wy9w/choose-design.webp" alt="Customize Layers">
+                </div>
+                <h3>2. Customize Layers</h3>
+                <p>Customize flavors, tiers, and toppings according to your preferences.</p>
+            </div>
+            <div class="glass-card step-card">
+                <div class="step-icon">
+                    <img src="https://i.postimg.cc/Gmgf1KV8/home-delivery.jpg" alt="Home Delivery">
+                </div>
+                <h3>3. Home Delivery</h3>
+                <p>Fresh delivery in perfect shape, straight to your doorstep on your selected date.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            © 2026 Sweet Creations Cake Studio. 
+            <a href="security.html" class="admin-secret-link">🔒 Admin Access</a>
+        </p>
+    </footer>
+
+    <script>
+        // --- 1. DYNAMIC TIMED GREETING ---
+        const greetingBadge = document.getElementById('welcome-badge');
+        const hrs = new Date().getHours();
+        let greeting = "Welcome! ✨";
+        
+        if (hrs < 12) greeting = "Good Morning! ☀️ Fresh Cakes Await!";
+        else if (hrs < 17) greeting = "Good Afternoon! 🍰 Sweeten Your Day!";
+        else greeting = "Good Evening! 🌙 Celebrate Tonight!";
+        
+        greetingBadge.textContent = greeting;
+
+        // --- 2. INTERACTIVE CANVAS BACKGROUND PARTICLES ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        const colors = ['#ffd3b6', '#ffaaa5', '#ff8b94', '#fffbf7'];
+
+        // Resize Canvas dynamically
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', setCanvasSize);
+        setCanvasSize();
+
+        // Particle Class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 6 + 4;
+                this.speedX = Math.random() * 0.6 - 0.3;
+                this.speedY = Math.random() * 0.5 - 0.2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Bounce off edges safely
+                if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
+                if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Initialize particle array
+        function init() {
+            particlesArray = [];
+            const numberOfParticles = Math.min(60, (canvas.width * canvas.height) / 25000); 
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        // Handle animation loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+</html>

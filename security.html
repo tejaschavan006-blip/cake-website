@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access - 2407</title>
+    
+    <style>
+        /* Universal Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Interactive Cyber Background */
+        body {
+            background: #090d16;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Glowing Light in Background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Center Container */
+        .security-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 20px;
+            z-index: 1;
+            perspective: 1000px;
+        }
+
+        /* Glassmorphism Cyber Card */
+        .security-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 45px 35px;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 
+                        0 0 80px rgba(2, 132, 199, 0.1);
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Card Hover Depth Effect */
+        .security-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.7), 
+                        0 0 100px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Lock Icon Base & Scanner Animation */
+        .lock-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .lock-icon {
+            font-size: 3.8rem;
+            display: inline-block;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        /* Typography */
+        h2 {
+            color: #f8fafc;
+            margin-bottom: 12px;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        /* PIN Inputs Wrapper */
+        .pin-inputs {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* Interactive High-Tech Input Boxes */
+        .pin-box {
+            width: 68px;
+            height: 68px;
+            background: rgba(9, 13, 22, 0.9);
+            border: 2px solid #1e293b;
+            border-radius: 16px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+            text-align: center;
+            outline: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* When user types something (Filled State) */
+        .pin-box.filled {
+            border-color: rgba(56, 189, 248, 0.5);
+            background: #0f172a;
+        }
+
+        /* Box Focus state with dynamic ring glow */
+        .pin-box:focus {
+            border-color: #38bdf8;
+            background: #0f172a;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5), 
+                        inset 0 0 8px rgba(56, 189, 248, 0.2);
+            transform: scale(1.08);
+        }
+
+        /* Sleek Cyber Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(2, 132, 199, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Button Flare Effect on Hover */
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -50%;
+            width: 200%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-30deg);
+            transition: 0.75s;
+        }
+
+        .submit-btn:hover::after {
+            left: 120%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #0396e0 0%, #0284c7 100%);
+            box-shadow: 0 6px 25px rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Status Messages styling */
+        .message {
+            margin-top: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-height: 24px;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.3s ease;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success {
+            color: #4ade80;
+            text-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+        }
+
+        .error {
+            color: #f87171;
+            text-shadow: 0 0 15px rgba(248, 113, 113, 0.4);
+        }
+
+        /* Ultimate Card Shake & Flash for Error */
+        .shake-card {
+            animation: advancedShake 0.4s ease-in-out;
+            border-color: rgba(248, 113, 113, 0.5) !important;
+        }
+
+        @keyframes advancedShake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px) rotate(-1deg); }
+            30%, 60%, 90% { transform: translateX(8px) rotate(1deg); }
+        }
+
+        /* Pulse green glow on success */
+        .success-card {
+            border-color: #4ade80 !important;
+            box-shadow: 0 0 50px rgba(74, 222, 128, 0.3) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="security-container">
+        <div id="securityCard" class="security-card">
+            <div class="lock-wrapper">
+                <div id="lockIcon" class="lock-icon">🔒</div>
+            </div>
+            <h2>Secure Verification</h2>
+            <p>Enter your 4-digit security PIN to unlock access.</p>
+            
+            <form id="securityForm">
+                <div class="pin-inputs">
+                    <input type="password" inputmode="numeric" maxlength="1" class="pin-box" autofocus autocomplete="off">
+                    <input type="password" inputmode="numeric" maxlength="1" class="pin-box" autocomplete="off">
+                    <input type="password" inputmode="numeric" maxlength="1" class="pin-box" autocomplete="off">
+                    <input type="password" inputmode="numeric" maxlength="1" class="pin-box" autocomplete="off">
+                </div>
+                
+                <button type="submit" onclick="window.location.href='admin.html'">Verify Access</button>
+            </form>
+            
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const inputs = document.querySelectorAll(".pin-box");
+            const form = document.getElementById("securityForm");
+            const card = document.getElementById("securityCard");
+            const lockIcon = document.getElementById("lockIcon");
+            const messageDiv = document.getElementById("message");
+            
+            const CORRECT_PIN = "2407";
+
+            // Inputs behavior handle karne ke liye
+            inputs.forEach((input, index) => {
+                // Jab user value dale
+                input.addEventListener("input", (e) => {
+                    // check if only numbers are entered
+                    if (!/^[0-9]$/.test(e.target.value)) {
+                        e.target.value = "";
+                        return;
+                    }
+
+                    if (e.target.value.length > 0) {
+                        input.classList.add("filled");
+                    }
+
+                    // Auto-focus next input box
+                    if (e.target.value.length === 1 && index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                });
+
+                // Backspace behavior
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Backspace") {
+                        if (e.target.value === "") {
+                            if (index > 0) {
+                                inputs[index - 1].focus();
+                                inputs[index - 1].value = "";
+                                inputs[index - 1].classList.remove("filled");
+                            }
+                        } else {
+                            e.target.value = "";
+                            input.classList.remove("filled");
+                        }
+                    }
+                });
+            });
+
+            // Form Submit Logic
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                let enteredPin = "";
+                inputs.forEach(input => enteredPin += input.value);
+
+                // Reset effects
+                card.classList.remove("shake-card", "success-card");
+                messageDiv.className = "message";
+
+                if (enteredPin === CORRECT_PIN) {
+                    // Success Effects
+                    lockIcon.textContent = "🔓";
+                    messageDiv.textContent = "✔ Access Granted! Redirecting...";
+                    messageDiv.classList.add("success", "show");
+                    card.classList.add("success-card");
+                    
+                    // Smooth delay redirection ke liye taaki animation poori dikhe
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 1500);
+
+                } else {
+                    // Error Effects
+                    messageDiv.textContent = "❌ Access Denied! Invalid Security PIN.";
+                    messageDiv.classList.add("error", "show");
+                    
+                    // Card vibration trigger
+                    setTimeout(() => {
+                        card.classList.add("shake-card");
+                    }, 10);
+
+                    // Inputs clear effects ke saath
+                    inputs.forEach(input => {
+                        input.value = "";
+                        input.classList.remove("filled");
+                    });
+                    inputs[0].focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

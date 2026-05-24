@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Lab - Design Your Masterpiece</title>
+    <style>
+        :root {
+            --primary-pastel: #ffd3b6;
+            --secondary-pastel: #ffaaa5;
+            --accent-pink: #ff8b94;
+            --cream-bg: #fffbf7;
+            --dark-chocolate: #4a2c2a;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --card-shadow: 0 15px 35px rgba(223, 180, 180, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #fff5f5 0%, #fffbf7 100%); color: var(--dark-chocolate); min-height: 100vh; overflow-x: hidden; }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid var(--glass-border);
+            z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+        }
+        .logo { font-size: 24px; font-weight: bold; color: var(--dark-chocolate); text-transform: uppercase; letter-spacing: 2px; text-decoration:none; }
+        .logo span { color: var(--accent-pink); }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links li a { text-decoration: none; color: var(--dark-chocolate); font-weight: 600; font-size: 15px; transition: 0.3s; }
+        .nav-links li a:hover { color: var(--accent-pink); }
+
+        .container { max-width: 1200px; margin: 120px auto 60px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+
+        /* Left Side: Controls Form */
+        .controls-card { background: var(--glass-bg); backdrop-filter: blur(10px); border-radius: 30px; padding: 35px; border: 1px solid var(--glass-border); box-shadow: var(--card-shadow); }
+        h1 { font-size: 28px; margin-bottom: 10px; color: var(--dark-chocolate); position: relative; }
+        h1::after { content: ''; display: block; width: 50px; height: 5px; background: var(--accent-pink); border-radius: 10px; margin-top: 5px; }
+        
+        .step { margin-top: 25px; }
+        .step-title { font-size: 14px; font-weight: bold; text-transform: uppercase; color: #888; letter-spacing: 1px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .step-title span { background: var(--accent-pink); color: white; width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 12px; }
+
+        .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .option-btn { background: white; border: 2px solid transparent; padding: 12px; border-radius: 15px; cursor: pointer; text-align: center; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .option-btn:hover { border-color: var(--primary-pastel); }
+        .option-btn.active { border-color: var(--accent-pink); background: #fff0f1; }
+
+        .input-group { width: 100%; margin-top: 10px; }
+        .input-group select, .input-group input { width: 100%; padding: 12px 18px; border-radius: 15px; border: 1px solid #eee; outline: none; font-size: 15px; background: white; }
+        
+        /* Right Side: Visualizer Area */
+        .visualizer-area { position: sticky; top: 120px; display: flex; flex-direction: column; align-items: center; }
+        .cake-display-stand { width: 100%; height: 480px; background: rgba(255, 255, 255, 0.4); border-radius: 40px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; border: 1px dashed var(--accent-pink); padding-bottom: 60px; }
+        
+        /* DYNAMIC CAKE ENGINE */
+        .cake-body { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; padding-bottom: 10px; }
+        
+        /* Base Layers Styles */
+        .cake-layer { 
+            height: 85px; 
+            background: #fdf5e6; 
+            position: relative; 
+            box-shadow: inset 0 -15px 25px rgba(0,0,0,0.15), 0 6px 12px rgba(0,0,0,0.08); 
+            border: 2px solid rgba(255,255,255,0.3); 
+            transition: all 0.4s ease-in-out; 
+        }
+        
+        /* Default Round Look - 3D Perspective Cylindrical Base */
+        .shape-round { border-radius: 50% / 20px; }
+        
+        /* 3 Tiers Width Mapping */
+        #tier1 { width: 250px; z-index: 1; }
+        #tier2 { width: 190px; z-index: 2; margin-bottom: -30px; display: none; }
+        #tier3 { width: 130px; z-index: 3; margin-bottom: -30px; display: none; }
+
+        /* Shapes Configuration Fixes */
+        .shape-heart { 
+            clip-path: url(#heart-clip); 
+            height: 180px !important; 
+            width: 200px !important; 
+            margin-bottom: 10px !important;
+            border-radius: 0px !important;
+        }
+        .shape-square { border-radius: 12px 12px 6px 6px !important; margin-bottom: -5px; }
+        #tier1.shape-square { margin-bottom: 0px; }
+
+        /* LIVE REALTIME CANDLE ENGINE */
+        .candle-container {
+            position: absolute;
+            bottom: 80px; /* Default baseline for 1 Tier */
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            transition: bottom 0.4s ease-in-out;
+        }
+        .candle-stick {
+            width: 8px;
+            height: 45px;
+            background: linear-gradient(to right, #e74c3c, #ff7675, #e74c3c);
+            border-radius: 3px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .candle-wick {
+            width: 2px;
+            height: 6px;
+            background: #2c3e50;
+            margin: 0 auto;
+        }
+        .candle-flame {
+            width: 12px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #ffea00 0%, #ff6a00 100%);
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            box-shadow: 0 0 15px #ffaa00, 0 0 25px #ffaa00;
+            animation: flicker 0.15s ease-in-out infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); opacity: 0.9; }
+            100% { transform: scale(1.1) rotate(1.4deg); opacity: 1; }
+        }
+
+        /* Live Message Overlay Placement */
+        .cake-text { position: absolute; width: 100%; top: 45%; text-align: center; font-family: 'Brush Script MT', cursive, sans-serif; font-size: 22px; font-weight: bold; color: rgba(255, 255, 255, 0.95); text-shadow: 2px 2px 5px rgba(0,0,0,0.7); pointer-events: none; z-index: 10; word-wrap: break-word; padding: 0 10px; }
+
+        .price-display { margin-top: 30px; text-align: center; }
+        .price-val { font-size: 42px; font-weight: bold; color: var(--dark-chocolate); }
+        .price-val span { font-size: 20px; color: var(--accent-pink); margin-right: 5px; }
+
+        .btn { display: inline-block; padding: 14px 30px; background: var(--accent-pink); color: white; text-decoration: none; font-weight: bold; border-radius: 30px; border: none; cursor: pointer; transition: 0.3s; text-align: center; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255, 139, 148, 0.6); }
+        .order-btn { width: 100%; margin-top: 20px; padding: 18px; font-size: 18px; background: var(--dark-chocolate); }
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0.24 C0.46,0.07,0.27,0.01,0.13,0.11 C-0.03,0.24,-0.02,0.52,0.17,0.71 L0.5,1 L0.83,0.71 C1,0.52,1,0.24,0.87,0.11 C0.73,0.01,0.54,0.07,0.5,0.24"></path>
+            </clipPath>
+        </defs>
+    </svg>
+
+    <nav>
+        <a href="index.html" class="logo">🎂 Sweet<span>Creations</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="studio.html">Cake Studio</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="controls-card">
+            <h1>Cake Lab & Customizer</h1>
+            <p style="color: #7f8c8d; font-size: 14px;">Apni pasand ka har detail live change karke realtime preview dekhein.</p>
+
+            <div class="step">
+                <div class="step-title"><span>1</span> Choose Cake Shape</div>
+                <div class="option-grid">
+                    <div class="option-btn active" onclick="setShape('round', this)">🔘<br>Round</div>
+                    <div class="option-btn" onclick="setShape('heart', this)">❤️<br>Heart</div>
+                    <div class="option-btn" onclick="setShape('square', this)">⬛<br>Square</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title"><span>2</span> Choose Flavor (Live Color Change)</div>
+                <div class="input-group">
+                    <select id="flavorBase" onchange="updateFlavorAndColor()">
+                        <option value="Vanilla" data-p="0" data-color="#fdf5e6">Vanilla Cream Classic (Creamy White)</option>
+                        <option value="Chocolate Truffle" data-p="150" data-color="#5c3a21">Premium Chocolate Fudge (Dark Brown)</option>
+                        <option value="Strawberry Pink" data-p="100" data-color="#ffb3ba">Fresh Strawberry Cream (Pastel Pink)</option>
+                        <option value="Royal Red Velvet" data-p="200" data-color="#a62626">Royal Red Velvet (Deep Red)</option>
+                        <option value="Mango Fusion" data-p="120" data-color="#ffcc5c">Mango Alphanso Fusion (Golden Yellow)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title"><span>3</span> Layers / Tiers Configuration</div>
+                <div class="input-group">
+                    <select id="tierCount" onchange="updateTiersCount()">
+                        <option value="1">Single Tier (1 Layer Base)</option>
+                        <option value="2">Double Tier (2 Layers Special) +₹400</option>
+                        <option value="3">Triple Tier (3 Layers Mega Masterpiece) +₹800</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title"><span>4</span> Add Birthday Candle (+₹20)</div>
+                <div class="option-grid">
+                    <div class="option-btn active" id="candleNoBtn" onclick="toggleCandle(false)">❌<br>No Candle</div>
+                    <div class="option-btn" id="candleYesBtn" onclick="toggleCandle(true)">🔥<br>Add Candle</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title"><span>5</span> Message Text on Cake</div>
+                <div class="input-group">
+                    <input type="text" id="cakeMsgInput" placeholder="Write text (e.g., Happy Birthday Dhanshree)" onkeyup="updateLiveMessage()">
+                </div>
+            </div>
+
+            <div class="price-display">
+                <div class="price-val"><span>₹</span><span id="totalPrice">549</span></div>
+                <button class="btn order-btn" onclick="placeCustomOrder()">Confirm & Send to Admin Board</button>
+            </div>
+        </div>
+
+        <div class="visualizer-area">
+            <div class="cake-display-stand">
+                <div class="cake-body" id="cakeContainer">
+                    
+                    <div class="candle-container" id="cakeCandle">
+                        <div class="candle-flame"></div>
+                        <div class="candle-wick"></div>
+                        <div class="candle-stick"></div>
+                    </div>
+
+                    <div class="cake-text" id="liveMessage"></div>
+                    
+                    <div class="cake-layer shape-round" id="tier3"></div>
+                    <div class="cake-layer shape-round" id="tier2"></div>
+                    <div class="cake-layer shape-round" id="tier1"></div>
+                </div>
+                <div style="width: 320px; height: 12px; background: #e0e0e0; border-radius: 50%; margin-top: -4px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); border: 1px solid #fff;"></div>
+            </div>
+            <p style="margin-top: 15px; font-style: italic; color: #95a5a6; font-size: 13px;">*Real-time CSS simulation rendering canvas dashboard.</p>
+        </div>
+    </div>
+
+    <script>
+        let currentConfig = {
+            shape: 'round',
+            color: '#fdf5e6',
+            tiers: 1,
+            flavor: 'Vanilla',
+            candle: false,
+            message: '',
+            basePrice: 549
+        };
+
+        function setShape(shapeType, btnElement) {
+            currentConfig.shape = shapeType;
+            document.querySelectorAll('.step:nth-child(1) .option-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+            
+            const t1 = document.getElementById('tier1');
+            const t2 = document.getElementById('tier2');
+            const t3 = document.getElementById('tier3');
+            const msg = document.getElementById('liveMessage');
+            
+            t1.className = 'cake-layer';
+            t2.className = 'cake-layer';
+            t3.className = 'cake-layer';
+
+            if(shapeType === 'heart') {
+                t1.classList.add('shape-heart');
+                t2.style.display = 'none';
+                t3.style.display = 'none';
+                document.getElementById('tierCount').value = "1";
+                currentConfig.tiers = 1;
+                msg.style.top = "30%";
+            } else if(shapeType === 'square') {
+                t1.classList.add('shape-square');
+                t2.classList.add('shape-square');
+                t3.classList.add('shape-square');
+                msg.style.top = "45%";
+                updateTiersCount();
+            } else {
+                t1.classList.add('shape-round');
+                t2.classList.add('shape-round');
+                t3.classList.add('shape-round');
+                msg.style.top = "45%";
+                updateTiersCount();
+            }
+            adjustCandlePosition();
+            calculateDynamicPrice();
+        }
+
+        function updateFlavorAndColor() {
+            const select = document.getElementById('flavorBase');
+            const selectedOption = select.selectedOptions[0];
+            
+            const hexColor = selectedOption.getAttribute('data-color');
+            currentConfig.flavor = select.value;
+            currentConfig.color = hexColor;
+
+            document.getElementById('tier1').style.backgroundColor = hexColor;
+            document.getElementById('tier2').style.backgroundColor = hexColor;
+            document.getElementById('tier3').style.backgroundColor = hexColor;
+
+            calculateDynamicPrice();
+        }
+
+        function updateTiersCount() {
+            if(currentConfig.shape === 'heart') {
+                alert("Heart shape default 1-tier layer par set rehta hai design balancing ke liye!");
+                document.getElementById('tierCount').value = "1";
+                return;
+            }
+
+            const count = parseInt(document.getElementById('tierCount').value);
+            currentConfig.tiers = count;
+
+            document.getElementById('tier2').style.display = (count >= 2) ? "block" : "none";
+            document.getElementById('tier3').style.display = (count === 3) ? "block" : "none";
+
+            adjustCandlePosition();
+            calculateDynamicPrice();
+        }
+
+        function toggleCandle(status) {
+            currentConfig.candle = status;
+            
+            document.getElementById('candleNoBtn').classList.toggle('active', !status);
+            document.getElementById('candleYesBtn').classList.toggle('active', status);
+            
+            document.getElementById('cakeCandle').style.display = status ? 'flex' : 'none';
+            
+            adjustCandlePosition();
+            calculateDynamicPrice();
+        }
+
+        function adjustCandlePosition() {
+            const candle = document.getElementById('cakeCandle');
+            
+            // Checking active shape and layers to position candle perfectly on TOP
+            if(currentConfig.shape === 'heart') {
+                candle.style.bottom = "175px";
+            } else {
+                if(currentConfig.tiers === 1) {
+                    candle.style.bottom = "80px";
+                } else if(currentConfig.tiers === 2) {
+                    candle.style.bottom = "135px";
+                } else if(currentConfig.tiers === 3) {
+                    candle.style.bottom = "190px";
+                }
+            }
+        }
+
+        function updateLiveMessage() {
+            const msg = document.getElementById('cakeMsgInput').value;
+            currentConfig.message = msg;
+            document.getElementById('liveMessage').innerText = msg;
+        }
+
+        function calculateDynamicPrice() {
+            let runningTotal = currentConfig.basePrice;
+            
+            if(currentConfig.tiers === 2) runningTotal += 400;
+            if(currentConfig.tiers === 3) runningTotal += 800;
+            
+            if(currentConfig.candle) runningTotal += 20; // Candle charge offset
+            
+            const flavorCost = parseInt(document.getElementById('flavorBase').selectedOptions[0].getAttribute('data-p'));
+            runningTotal += flavorCost;
+            
+            document.getElementById('totalPrice').innerText = runningTotal;
+        }
+
+        function placeCustomOrder() {
+            let orders = JSON.parse(localStorage.getItem('customOrders')) || [];
+            let randomId = "LAB-" + Math.floor(1000 + Math.random() * 9000);
+            
+            const finalTextMsg = currentConfig.message || "None";
+            const candleStatus = currentConfig.candle ? "With Candle" : "No Candle";
+
+            orders.push({
+                id: randomId,
+                flavor: `Custom: ${currentConfig.flavor}`,
+                tiers: `${currentConfig.tiers} Layer (${currentConfig.shape.toUpperCase()})`,
+                topping: `Msg: "${finalTextMsg}" | ${candleStatus}`,
+                price: document.getElementById('totalPrice').innerText,
+                status: "Paid",
+                orderTime: new Date().toLocaleString(),
+                deliveryStatus: "Baking",
+                deliveryTime: "-"
+            });
+
+            localStorage.setItem('customOrders', JSON.stringify(orders));
+            alert(`Amazing! Your Custom Design Order has been added to the board with the candle details. Track ID: ${randomId}`);
+            window.location.href = "index.html";
+        }
+
+        window.onload = function() {
+            updateFlavorAndColor();
+        };
+    </script>
+</body>
+</html>

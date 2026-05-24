@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Creations - About & Contact</title>
+    <style>
+        /* --- COMMON CORE STYLES --- */
+        :root {
+            --primary-pastel: #ffd3b6;
+            --secondary-pastel: #ffaaa5;
+            --accent-pink: #ff8b94;
+            --cream-bg: #fffbf7;
+            --dark-chocolate: #4a2c2a;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --card-shadow: 0 8px 32px 0 rgba(223, 180, 180, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #fff5f5 0%, #fffbf7 100%); color: var(--dark-chocolate); display: flex; flex-direction: column; min-height: 100vh; }
+        
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border);
+            z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+        }
+        .logo { font-size: 24px; font-weight: bold; color: var(--dark-chocolate); text-transform: uppercase; letter-spacing: 2px; }
+        .logo span { color: var(--accent-pink); }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links li a { text-decoration: none; color: var(--dark-chocolate); font-weight: 600; font-size: 16px; padding: 8px 16px; border-radius: 20px; transition: 0.3s; }
+        .nav-links li a:hover, .nav-links li a.active { background: var(--accent-pink); color: white; }
+
+        .page { padding: 120px 5% 60px 5%; }
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 30px; box-shadow: var(--card-shadow); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .glass-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px 0 rgba(223, 180, 180, 0.35); }
+        
+        h2 { text-align: center; margin-bottom: 30px; font-weight: 700; }
+        h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent-pink); margin: 10px auto 0 auto; border-radius: 2px; }
+        footer { background: var(--dark-chocolate); color: white; text-align: center; padding: 20px; margin-top: auto; }
+
+        /* --- CONTACT & ABOUT ROW INFRASTRUCTURE --- */
+        .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 50px; }
+        @media (max-width: 768px) { .about-layout { grid-template-columns: 1fr; text-align: center; } }
+        
+        .contact-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+        @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+        
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .info-icon { font-size: 24px; background: var(--primary-pastel); padding: 10px; border-radius: 50%; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; transition: transform 0.3s ease; }
+        .info-item:hover .info-icon { transform: scale(1.1); background: var(--secondary-pastel); }
+        
+        /* Interactive Map Frame Wrapper styling */
+        .map-container { position: relative; width: 100%; height: 300px; border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .map-container iframe { width: 100%; height: 100%; border: 0; }
+        
+        /* Modern Gradient CTA Button for Directions */
+        .direction-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 15px; padding: 12px 24px; background: linear-gradient(135deg, var(--secondary-pastel) 0%, var(--accent-pink) 100%); color: white; text-decoration: none; font-weight: bold; border-radius: 30px; box-shadow: 0 4px 15px rgba(255, 139, 148, 0.4); transition: all 0.3s ease; border: none; cursor: pointer; }
+        .direction-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 139, 148, 0.6); opacity: 0.95; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🎂 Sweet<span>Creations</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="studio.html">Cake Studio</a></li>
+            <li><a href="about.html" class="active">About & Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+        <h2>About & Contact Us</h2>
+        <div class="about-layout">
+            <div>
+                <h3>Our Baking Story</h3><br>
+                <p>Hum premium quality, high hygiene control aur pure ingredients ke sath custom customized cakes banate hain. Har cake aapki di gayi specifications ke anusaar taaza bake kiya jata hai.</p>
+            </div>
+            <div class="glass-card" style="text-align: center; font-size: 60px; display: flex; justify-content: center; align-items: center; height: 100%;">👩‍🍳🍰</div>
+        </div>
+
+        <div class="contact-grid">
+            <div class="glass-card">
+                <h3>Contact Details</h3><br>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div><strong>Phone:</strong><p>+91 8485811504</p></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div><strong>Email:</strong><p>info@sweetcreations.com</p></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div><strong>Bakery Hub:</strong><p>Main Street, FC Road, Pune, MH</p></div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom: 15px;">Bakery Hub Live Location</h3>
+                
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1m2!1s0x3bc2bf2e67461101%3A0x828d43bf9d9ee343!2nPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1716380000000!5m2!1sen!2sin" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Pune,Maharashtra" target="_blank" class="direction-btn">
+                    🗺️ Get Live Directions on Google Maps
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Sweet Creations Cake Studio.</p>
+    </footer>
+
+</body>
+</html>

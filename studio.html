@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Creations - Premium Cake Studio</title>
+    <style>
+        /* --- MODERN PREMIUM CORE STYLES --- */
+        :root {
+            --primary-pastel: #ffd3b6;
+            --secondary-pastel: #ffaaa5;
+            --accent-pink: #ff8b94;
+            --cream-bg: #fffbf7;
+            --dark-chocolate: #3d2321;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --card-shadow: 0 12px 40px 0 rgba(223, 180, 180, 0.25);
+            --luxury-gradient: linear-gradient(-45deg, #fff5f5, #ffeae8, #fffbf7, #ffe3e3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        
+        /* Interactive Animated Background */
+        body { 
+            background: var(--luxury-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--dark-chocolate); 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Glassmorphic Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border);
+            z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 45px; height: 45px; object-fit: cover; border-radius: 50%; background: #ffeae8; border: 2px solid var(--accent-pink); }
+        .logo { font-size: 24px; font-weight: 800; color: var(--dark-chocolate); text-transform: uppercase; letter-spacing: 2px; }
+        .logo span { color: var(--accent-pink); }
+        
+        .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+        .nav-links li a { text-decoration: none; color: var(--dark-chocolate); font-weight: 600; font-size: 15px; padding: 10px 20px; border-radius: 30px; transition: all 0.4s ease; border: 1px solid transparent; }
+        .nav-links li a:hover, .nav-links li a.active { background: white; color: var(--accent-pink); box-shadow: var(--card-shadow); border: 1px solid var(--glass-border); }
+
+        .cust-nav-btn { background: var(--dark-chocolate); color: white; border: none; padding: 10px 20px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 14px; box-shadow: 0 4px 15px rgba(61,35,33,0.2); }
+        .cust-nav-btn:hover { background: var(--accent-pink); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,139,148,0.4); }
+
+        /* Main Container Styling */
+        .page { padding: 140px 5% 60px 5%; max-width: 1400px; margin: 0 auto; width: 100%; }
+        
+        /* Glass Cards with hover bounce effect */
+        .glass-card { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); 
+            border: 1px solid var(--glass-border); 
+            border-radius: 24px; 
+            padding: 30px; 
+            box-shadow: var(--card-shadow); 
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        h2 { text-align: center; font-size: 36px; font-weight: 800; color: var(--dark-chocolate); margin-bottom: 10px; letter-spacing: 1px; }
+        h2::after { content: '🍰'; display: block; font-size: 20px; text-align: center; margin-top: 5px; }
+        
+        .btn { display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, var(--accent-pink) 0%, #ffaaa5 100%); color: white; text-decoration: none; font-weight: 700; border-radius: 30px; border: none; cursor: pointer; transition: all 0.3s ease; text-align: center; box-shadow: 0 6px 20px rgba(255, 139, 148, 0.4); }
+        .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 28px rgba(255, 139, 148, 0.6); }
+        
+        /* Category Pill Buttons */
+        .categories-container { display: flex; gap: 15px; margin: 35px 0; flex-wrap: wrap; justify-content: center; }
+        .category-btn { padding: 12px 26px; background: white; border: 1px solid var(--glass-border); border-radius: 30px; cursor: pointer; font-weight: 700; color: var(--dark-chocolate); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .category-btn:hover, .category-btn.active { background: var(--dark-chocolate); color: white; transform: scale(1.08); box-shadow: 0 8px 20px rgba(61,35,33,0.15); }
+
+        /* Elegant Search Bar */
+        .search-container { margin-bottom: 40px; position: relative; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .search-container input { width: 100%; padding: 18px 25px; border-radius: 50px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.8); font-size: 16px; color: var(--dark-chocolate); outline: none; box-shadow: var(--card-shadow); transition: all 0.3s; font-weight: 500; }
+        .search-container input:focus { border-color: var(--accent-pink); background: white; box-shadow: 0 10px 30px rgba(255,139,148,0.25); }
+        
+        /* Interactive Cards Grid */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 35px; }
+        
+        .cake-card { overflow: hidden; display: flex; flex-direction: column; position: relative; background: rgba(255,255,255,0.75); }
+        .cake-card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(223, 180, 180, 0.4); background: white; }
+        
+        .cake-img-container { width: 100%; height: 230px; background: #fff1f0; border-radius: 18px; overflow: hidden; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; transition: all 0.5s ease; border: 1px solid rgba(255,139,148,0.1); }
+        .cake-card:hover .cake-img-container img { transform: scale(1.08); }
+        .cake-img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        
+        .cake-card h4 { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--dark-chocolate); }
+        .cake-card p { font-size: 14px; color: #6e5452; line-height: 1.5; margin-bottom: 15px; }
+
+        .card-meta { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(61,35,33,0.08); }
+        .card-action-row { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .card-price { font-weight: 800; font-size: 22px; color: var(--dark-chocolate); }
+        
+        .interaction-btn-group { display: flex; gap: 10px; margin-top: 5px; }
+        .mini-action-btn { background: rgba(61,35,33, 0.05); border: none; padding: 8px 15px; font-size: 13px; font-weight: 700; border-radius: 20px; cursor: pointer; transition: 0.2s; color: var(--dark-chocolate); width: 50%; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .mini-action-btn:hover { background: var(--primary-pastel); color: var(--dark-chocolate); transform: translateY(-1px); }
+        
+        .btn-review-trigger { text-align: center; font-size: 12px; color: var(--accent-pink); text-decoration: none; font-weight: 600; cursor: pointer; border: none; background: none; margin-top: 5px; transition: 0.2s; }
+        .btn-review-trigger:hover { color: var(--dark-chocolate); text-shadow: 0 0 1px rgba(0,0,0,0.1); }
+
+        /* Premium Type Tags */
+        .type-tag { position: absolute; top: 20px; right: 20px; padding: 6px 14px; border-radius: 30px; font-size: 12px; font-weight: 700; color: white; z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.15); letter-spacing: 0.5px; }
+        .type-tag.eggless { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .type-tag.egg { background: linear-gradient(135deg, #f39c12, #d35400); }
+
+        /* Animated Slide-over Panels */
+        .customer-overlay-panel { position: fixed; top: 0; right: -450px; width: 420px; height: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 2000; box-shadow: -10px 0 40px rgba(0,0,0,0.1); padding: 40px 30px; display: flex; flex-direction: column; overflow-y: auto; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .customer-overlay-panel.active { right: 0; }
+        @media (max-width: 500px) { .customer-overlay-panel { width: 100%; right: -100%; } .customer-overlay-panel.active { right: 0; } }
+        
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid var(--primary-pastel); padding-bottom: 15px; }
+        .panel-header h3 { font-size: 22px; font-weight: 800; }
+        .close-panel-btn { background: #ffeae8; border: none; font-size: 22px; cursor: pointer; color: var(--dark-chocolate); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .close-panel-btn:hover { background: var(--accent-pink); color: white; }
+        .item-list-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 15px; }
+
+        footer { background: var(--dark-chocolate); color: #fff1f0; text-align: center; padding: 25px; margin-top: auto; font-weight: 500; font-size: 14px; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-area">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=100" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo">Sweet<span>Creations</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="studio.html" class="active">Cake Studio</a></li>
+            <li><button class="cust-nav-btn" onclick="togglePanel('cartPanel')">🛒 Cart (<span id="navCartCount">0</span>)</button></li>
+            <li><button class="cust-nav-btn" onclick="togglePanel('wishPanel')">❤️ Wishlist (<span id="navWishCount">0</span>)</button></li>
+            <li><a href="track.html">Track Order</a></li>
+        </ul>
+    </nav>
+
+    <div id="cartPanel" class="customer-overlay-panel">
+        <div class="panel-header">
+            <h3>🛒 Your Shopping Cart</h3>
+            <button class="close-panel-btn" onclick="togglePanel('cartPanel')">×</button>
+        </div>
+        <div id="cartItemsContainer"></div>
+        <div style="margin-top:auto; padding-top:20px; text-align:center;">
+            <button class="btn" style="width:100%;" onclick="checkoutCartNow()">Checkout Now</button>
+        </div>
+    </div>
+
+    <div id="wishPanel" class="customer-overlay-panel">
+        <div class="panel-header">
+            <h3>❤️ Saved Wishlist</h3>
+            <button class="close-panel-btn" onclick="togglePanel('wishPanel')">×</button>
+        </div>
+        <div id="wishItemsContainer"></div>
+    </div>
+
+    <div class="page">
+        <h2>Cake Studio</h2>
+        <p style="text-align: center; margin-bottom: 10px; font-weight: 500; color: #6e5452;">Choose from our trending pre-made designs or select categories below.</p>
+
+        <div class="categories-container">
+            <button class="category-btn active" onclick="filterCategory('All', this)">All Cakes</button>
+            <button class="category-btn" onclick="filterCategory('Birthday', this)">Birthday</button>
+            <button class="category-btn" onclick="filterCategory('Wedding', this)">Wedding</button>
+            <button class="category-btn" onclick="filterCategory('Chocolate', this)">Chocolate</button>
+            <button class="category-btn" onclick="window.location.href='custom.html'">Customized</button>
+        </div>
+
+        <div class="gallery-layout">
+            <div>
+                <div class="search-container">
+                    <input type="text" id="cakeSearchInput" placeholder="Search for your favorite cakes..." onkeyup="applyStoreFilters()">
+                </div>
+                <h3 style="margin-bottom: 25px; font-weight: 800; font-size: 22px; position: relative; display: inline-block;">Trending Pre-made Designs</h3>
+                <div class="cards-grid" id="studioCardsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Sweet Creations Cake Studio. Crafted with love.</p>
+    </footer>
+
+    <script>
+        let selectedCategory = "All";
+        let customerCart = JSON.parse(localStorage.getItem('customerCartSession')) || [];
+        let customerWishlist = JSON.parse(localStorage.getItem('customerWishSession')) || [];
+
+        // Yahan aapke saare 22 products unique details aur links ke saath updated hain
+        const fallbackProducts = [
+            { title: "Classic Chocolate Rose", desc: "Rich dark chocolate layered with whipped ganache cream.", price: "699", img: "images/chocolate-rose.jpg", category: "Chocolate", type: "eggless" },
+            { title: "Velvet Cupcake Pack", desc: "Set of 6 ultra soft red velvet premium mini cupcakes.", price: "349", img: "images/velvet-cupcake.jpg", category: "Birthday", type: "egg" },
+            { title: "Belgian Dark Truffle", desc: "Ultra-rich Belgian dark chocolate ganache layered with soft, moist cocoa sponge.", price: "349", img: "https://i.postimg.cc/50xd4gfc/1.jpg", category: "Chocolate", type: "eggless" },
+            { title: "Hazelnut Nutella Crunch", desc: "Smooth milk chocolate infused with authentic Nutella paste and roasted hazelnut chunks.", price: "349", img: "https://i.postimg.cc/RVbHwpYt/2.jpg", category: "Chocolate", type: "eggless" },
+            { title: "Death by Chocolate (DBC)", desc: "Quadruple layers of chocolate sponge, dark fudge, chocolate chips, and molten ganache.", price: "349", img: "https://i.postimg.cc/c4Ns2R8X/Death-by-Chocolate-(DBC).jpg", category: "Chocolate", type: "egg" },
+            { title: "Salted Caramel Mocha", desc: "Perfect blend of premium espresso-infused cream and house-made gooey salted caramel.", price: "349", img: "https://i.postimg.cc/s2nxRMRh/4.jpg", category: "Birthday", type: "egg" },
+            { title: "White Chocolate Raspberry", desc: "Creamy white chocolate mousse paired beautifully with a tart raspberry compote layer.", price: "349", img: "https://i.postimg.cc/mkLm1p5X/5.jpg", category: "Wedding", type: "eggless" },
+            { title: "Exotic Alphonso Mango (Seasonal)", desc: "Perfect blend of premium espresso-infused cream and house-made gooey salted caramel.", price: "349", img: "https://i.postimg.cc/0NvDNM3f/6.jpg", category: "Birthday", type: "eggless" },
+            { title: "Wild Blueberry Whipped Bliss", desc: "Tangy blueberry compote layered with light-as-air vanilla cream cream frosting.", price: "349", img: "https://i.postimg.cc/MKyyJm31/7.webp", category: "Birthday", type: "eggless" },
+            { title: "Fresh Strawberry Rosewater", desc: "Sliced hand-picked strawberries with a subtle hint of organic edible rosewater cream.", price: "349", img: "https://i.postimg.cc/hGxn2htc/8.jpg", category: "Wedding", type: "eggless" },
+            { title: "Zesty Lemon Blueberry", desc: "Refreshing lemon curd base topped with juicy, plump blueberries and cream cheese.", price: "349", img: "https://i.postimg.cc/Bn9Mxvkj/9.jpg", category: "Birthday", type: "egg" },
+            { title: "Pineapple Paradise Gateau", desc: "Traditional classic layers loaded with juicy caramelized pineapple chunks and cherries.", price: "349", img: "https://i.postimg.cc/CLmbKxYd/10.webp", category: "Birthday", type: "eggless" },
+            { title: "Royal Red Velvet Cheese", desc: "Crimson red cocoa sponge layered with rich, velvety signature cream cheese frosting.", price: "349", img: "https://i.postimg.cc/zvPD96ZZ/11.jpg", category: "Wedding", type: "egg" },
+            { title: "Pistachio Rose Elegance", desc: "Premium Iranian pistachio paste sponge decorated with delicate organic rose petals.", price: "349", img: "https://i.postimg.cc/6pVJZgHg/12.jpg", category: "Wedding", type: "eggless" },
+            { title: "Lotus Biscoff Speculoos", desc: "Creamy speculoos cookie butter mousse layered with crunchy crushed Biscoff biscuits.", price: "349", img: "https://i.postimg.cc/D0FJ6tQK/13.jpg", category: "Chocolate", type: "eggless" },
+            { title: "Rich Opera Gateau", desc: "Classic French almond sponge soaked in coffee syrup, layered with ganache and buttercream.", price: "349", img: "https://i.postimg.cc/jq1NGdHc/14.jpg", category: "Chocolate", type: "egg" },
+            { title: "Tiramisu Espresso Fusion", desc: "Italian mascarpone cheese cream paired with coffee-soaked ladyfingers and cocoa dust.", price: "349", img: "https://i.postimg.cc/Y2Lf2WqP/15.webp", category: "Birthday", type: "eggless" },
+            { title: "Kesar Pista Rasmalai", desc: "Saffron-infused milk sponge topped with actual soft Rasmalai pieces and pistachio flakes.", price: "349", img: "https://i.postimg.cc/ZKVrVFff/16.jpg", category: "Wedding", type: "eggless" },
+            { title: "Gulab Jamun Cardamom Bliss", desc: "Fusion cake featuring rich cardamom cream topped with syrup-soaked mini Gulab Jamuns.", price: "349", img: "https://i.postimg.cc/jqJx8sZX/17.jpg", category: "Wedding", type: "egg" },
+            { title: "Classic Roasted Almond Cassata", desc: "Multi-flavored vintage ice-cream style cake packed with crunchy roasted almonds.", price: "349", img: "https://i.postimg.cc/nhX0mPHK/18.jpg", category: "Birthday", type: "eggless" },
+            { title: "Roasted Coconut & Jaggery", desc: "Traditional fusion of freshly grated toasted coconut and organic sweet jaggery syrup.", price: "349", img: "https://i.postimg.cc/1X4Ndb7N/19.jpg", category: "Birthday", type: "eggless" },
+            { title: "Cookies & Cream Oreo Fusion", desc: "Velvet vanilla base loaded with crushed crunchy Oreo cookies and white chocolate cream.", price: "349", img: "https://i.postimg.cc/Px08BSGj/20.jpg", category: "Chocolate", type: "eggless" }
+        ];
+
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            panel.classList.toggle('active');
+            renderCustomerPanels();
+        }
+
+        function renderCustomerPanels() {
+            document.getElementById('navCartCount').innerText = customerCart.length;
+            document.getElementById('navWishCount').innerText = customerWishlist.length;
+
+            const cartContainer = document.getElementById('cartItemsContainer');
+            cartContainer.innerHTML = customerCart.length === 0 ? '<p style="color:#7f8c8d; text-align:center; padding:20px; font-weight:500;">Your cart is empty!</p>' : '';
+            customerCart.forEach((item, idx) => {
+                cartContainer.innerHTML += `
+                    <div class="item-list-row">
+                        <div><strong>${item.title}</strong><br><small style="color:#e67e22; font-weight:600;">₹${item.price}</small></div>
+                        <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:#e74c3c; cursor:pointer; font-weight:700;">Remove</button>
+                    </div>
+                `;
+            });
+
+            const wishContainer = document.getElementById('wishItemsContainer');
+            wishContainer.innerHTML = customerWishlist.length === 0 ? '<p style="color:#7f8c8d; text-align:center; padding:20px; font-weight:500;">No saved items yet.</p>' : '';
+            customerWishlist.forEach((item, idx) => {
+                wishContainer.innerHTML += `
+                    <div class="item-list-row">
+                        <div><strong>${item.title}</strong><br><small style="color:#e74c3c; font-weight:600;">₹${item.price}</small></div>
+                        <button onclick="removeFromWish(${idx})" style="background:none; border:none; color:#7f8c8d; cursor:pointer; font-weight:600;">💔 Remove</button>
+                    </div>
+                `;
+            });
+        }
+
+        function loadAndRenderStudioCards(filteredProducts) {
+            const grid = document.getElementById('studioCardsGrid');
+            grid.innerHTML = ''; 
+            let allProducts = filteredProducts || JSON.parse(localStorage.getItem('studioProducts')) || fallbackProducts;
+
+            allProducts.forEach((cake, index) => {
+                const typeLabel = cake.type === 'eggless' ? '🌱 Eggless' : '🥚 Contains Egg';
+                const typeClass = cake.type === 'eggless' ? 'eggless' : 'egg';
+                
+                grid.innerHTML += `
+                    <div class="glass-card cake-card">
+                        <div class="type-tag ${typeClass}">${typeLabel}</div>
+                        <div class="cake-img-container">
+                            <img src="${cake.img}" alt="${cake.title}" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500';">
+                        </div>
+                        <h4>${cake.title}</h4>
+                        <p>${cake.desc || 'Freshly baked designer cake standard base.'}</p>
+                        <div class="card-meta">
+                            <div class="card-action-row">
+                                <span class="card-price">₹${cake.price}</span>
+                                <button onclick="buyDirectCake('${cake.title}', ${cake.price})" class="btn" style="padding: 7px 18px; font-size: 13px;">Buy Now</button>
+                            </div>
+                            <div class="interaction-btn-group">
+                                <button onclick="addToCartCustomer('${cake.title}', ${cake.price})" class="mini-action-btn">🛒 Add</button>
+                                <button onclick="addToWishlistCustomer('${cake.title}', ${cake.price})" class="mini-action-btn">❤️ Wishlist</button>
+                            </div>
+                            <button onclick="submitReviewPrompt('${cake.title}')" class="btn-review-trigger">⭐ Add Review & Rating</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCartCustomer(title, price) {
+            customerCart.push({ title: title, price: price });
+            localStorage.setItem('customerCartSession', JSON.stringify(customerCart));
+            renderCustomerPanels();
+        }
+
+        function addToWishlistCustomer(title, price) {
+            customerWishlist.push({ title: title, price: price });
+            localStorage.setItem('customerWishSession', JSON.stringify(customerWishlist));
+            renderCustomerPanels();
+        }
+
+        function removeFromCart(idx) {
+            customerCart.splice(idx, 1);
+            localStorage.setItem('customerCartSession', JSON.stringify(customerCart));
+            renderCustomerPanels();
+        }
+
+        function removeFromWish(idx) {
+            customerWishlist.splice(idx, 1);
+            localStorage.setItem('customerWishSession', JSON.stringify(customerWishlist));
+            renderCustomerPanels();
+        }
+
+        function buyDirectCake(cakeName, price) {
+            let activeConfig = {
+                flavor: cakeName,
+                tiers: "1 Layer(s)",
+                topping: "Standard",
+                price: price,
+                isCart: false
+            };
+            localStorage.setItem('activeCakeConfig', JSON.stringify(activeConfig));
+            window.location.href = "payment.html";
+        }
+
+        function checkoutCartNow() {
+            if (customerCart.length === 0) {
+                alert("Aapka cart khali hai!");
+                return;
+            }
+            let itemsTitles = customerCart.map(item => item.title).join(", ");
+            let totalCartPrice = customerCart.reduce((sum, item) => sum + parseInt(item.price), 0);
+
+            let activeConfig = {
+                flavor: itemsTitles,
+                tiers: "Cart Checkout",
+                topping: "Standard Bulk",
+                price: totalCartPrice,
+                isCart: true
+            };
+            localStorage.setItem('activeCakeConfig', JSON.stringify(activeConfig));
+            window.location.href = "payment.html";
+        }
+
+        function submitReviewPrompt(cakeTitle) {
+            let name = prompt("Apna Name enter karein:");
+            if(!name) return;
+            let rating = parseInt(prompt("1 se 5 ke beech Rating dein:"));
+            if(isNaN(rating) || rating < 1 || rating > 5) return;
+            let comment = prompt("Apna review message likhein:");
+            if(!comment) return;
+
+            let reviews = JSON.parse(localStorage.getItem('customerReviews')) || [];
+            reviews.push({ itemTitle: cakeTitle, author: name, rating: rating, text: comment });
+            localStorage.setItem('customerReviews', JSON.stringify(reviews));
+            alert("Aapka review save ho gaya hai!");
+        }
+
+        function applyStoreFilters() {
+            const searchQuery = document.getElementById('cakeSearchInput').value.toLowerCase();
+            let allProducts = JSON.parse(localStorage.getItem('studioProducts')) || fallbackProducts;
+            let filtered = allProducts.filter(cake => {
+                const matchesSearch = cake.title.toLowerCase().includes(searchQuery);
+                const matchesCategory = (selectedCategory === "All") || (cake.category === selectedCategory);
+                return matchesSearch && matchesCategory;
+            });
+            loadAndRenderStudioCards(filtered);
+        }
+
+        function filterCategory(category, element) {
+            selectedCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            applyStoreFilters();
+        }
+
+        window.onload = function() { 
+            // Purane local storage data ko naye products se update karne ke liye reset automatic logic
+            localStorage.setItem('studioProducts', JSON.stringify(fallbackProducts));
+            applyStoreFilters();
+            renderCustomerPanels();
+        };
+    </script>
+</body>
+</html>

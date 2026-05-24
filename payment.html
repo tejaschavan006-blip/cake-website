@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Creations - Secure Payment Gateway</title>
+    <style>
+        /* --- CORE STYLES & GLASSMORPHISM --- */
+        :root {
+            --primary-pastel: #ffd3b6;
+            --secondary-pastel: #ffaaa5;
+            --accent-pink: #ff8b94;
+            --cream-bg: #fffbf7;
+            --dark-chocolate: #4a2c2a;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --card-shadow: 0 12px 40px 0 rgba(223, 180, 180, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        body { 
+            background: linear-gradient(135deg, #fff5f5 0%, #fffbf7 100%); 
+            color: var(--dark-chocolate); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .payment-container {
+            width: 100%;
+            max-width: 550px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h2 { font-size: 24px; color: var(--dark-chocolate); margin-bottom: 5px; }
+        .header p { font-size: 14px; color: #7d6361; }
+
+        .order-summary {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px dashed var(--secondary-pastel);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-summary .amount { font-size: 22px; font-weight: bold; color: var(--accent-pink); }
+
+        .payment-tabs { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; }
+        .tab-btn {
+            flex: 1; min-width: 100px; background: rgba(255, 255, 255, 0.4); border: 1px solid var(--glass-border);
+            padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 600;
+            color: var(--dark-chocolate); transition: all 0.3s ease; display: flex;
+            flex-direction: column; align-items: center; gap: 5px; font-size: 13px;
+        }
+
+        .tab-btn.active {
+            background: white; border-color: var(--accent-pink);
+            box-shadow: 0 4px 15px rgba(255, 139, 148, 0.2); color: var(--accent-pink);
+        }
+
+        .method-panel {
+            display: none; background: rgba(255, 255, 255, 0.3); border-radius: 16px;
+            padding: 20px; border: 1px solid var(--glass-border); margin-bottom: 25px;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .method-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .qr-container { text-align: center; }
+        .qr-mockup {
+            width: 180px; height: 180px; background: white; margin: 0 auto 15px auto;
+            padding: 10px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .qr-mockup img { width: 100%; height: 100%; object-fit: contain; }
+
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-size: 13px; font-weight: 600; color: var(--dark-chocolate); }
+        .form-group input {
+            padding: 12px; border-radius: 10px; border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.8); font-size: 14px; outline: none; transition: border-color 0.3s;
+        }
+        .form-group input:focus { border-color: var(--accent-pink); }
+        .row { display: flex; gap: 15px; }
+        .row .form-group { flex: 1; }
+
+        .pay-btn {
+            width: 100%; background: var(--accent-pink); color: white; border: none;
+            padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(255, 139, 148, 0.3);
+            transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .pay-btn:hover { background: #ff7680; transform: translateY(-2px); }
+        .cancel-btn { display: block; text-align: center; margin-top: 15px; font-size: 14px; color: #7d6361; text-decoration: none; font-weight: 500; }
+        .cancel-btn:hover { color: var(--accent-pink); }
+
+        .success-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 251, 247, 0.95); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000; opacity: 0;
+            pointer-events: none; transition: opacity 0.5s ease;
+        }
+        .success-overlay.show { opacity: 1; pointer-events: auto; }
+        .success-icon {
+            width: 80px; height: 80px; background: #4caf50; color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 40px;
+            margin-bottom: 20px; box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+            animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes scaleUp { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="payment-container">
+        <div class="header">
+            <h2>Secure Checkout</h2>
+            <p>Sweet Creations - Customer Payment Gateway</p>
+        </div>
+
+        <div class="order-summary">
+            <div>
+                <strong id="summaryTitle">Cake Order Request</strong>
+                <p style="font-size: 12px; color: #7d6361; margin-top: 2px;" id="summaryMeta">Standard Verification</p>
+            </div>
+            <div class="amount" id="payableAmount">₹0</div>
+        </div>
+
+        <div class="payment-tabs">
+            <button class="tab-btn active" onclick="switchMethod('qr')">
+                <span>📱</span><span>Scan QR</span>
+            </button>
+            <button class="tab-btn" onclick="switchMethod('upi')">
+                <span>💳</span><span>UPI ID</span>
+            </button>
+            <button class="tab-btn" onclick="switchMethod('card')">
+                <span>🪪</span><span>Card</span>
+            </button>
+            <button class="tab-btn" onclick="switchMethod('cash')">
+                <span>💵</span><span>Cash on Delivery</span>
+            </button>
+        </div>
+
+        <form id="paymentMainForm" onsubmit="processPayment(event)">
+            <div id="panel-qr" class="method-panel active">
+                <div class="qr-container">
+                    <div class="qr-mockup">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=SweetCreationsCakeStudioMockPayment" alt="Payment QR Code">
+                    </div>
+                    <p style="font-size: 13px; font-weight: 600; color: #4caf50;">✓ QR Code Active</p>
+                    <p style="font-size: 12px; color: #7d6361; margin-top: 5px;">Kisi bhi UPI App se scan karke payment karein aur niche diye button par click karein.</p>
+                </div>
+            </div>
+
+            <div id="panel-upi" class="method-panel">
+                <div class="form-group">
+                    <label>Enter UPI ID</label>
+                    <input type="text" id="upiIdInput" placeholder="example@oksbi" pattern="[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}">
+                </div>
+            </div>
+
+            <div id="panel-card" class="method-panel">
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9123 0000" maxlength="19">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" id="cardCvv" placeholder="***" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-cash" class="method-panel">
+                <div style="text-align: center; padding: 10px 0;">
+                    <p style="font-size: 15px; font-weight: 600; color: #e67e22; margin-bottom: 8px;">💵 Cash on Delivery Select Kiya Gaya Hai</p>
+                    <p style="font-size: 12px; color: #7d6361;">Cake receive karte waqt aap delivery executive ko cash pay kar sakte hain. Niche button par click karke order book karein.</p>
+                </div>
+            </div>
+
+            <button type="submit" class="pay-btn" id="submitPayBtn">
+                <span>🔒</span> Confirm & Book Order
+            </button>
+        </form>
+
+        <a href="studio.html" class="cancel-btn">❌ Cancel Payment & Return</a>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-icon">✓</div>
+        <h2 style="font-size: 26px; color: #4a2c2a; margin-bottom: 10px;" id="successMsgTitle">Payment Successful! 🎉</h2>
+        <p style="color: #7d6361; font-weight: 500; text-align: center; padding: 0 20px;" id="successMsgDesc">Aapka order successfully register aur lock kar diya gaya hai. Admin system me notification bhej di gayi hai.</p>
+        <p style="font-size: 13px; color: var(--accent-pink); margin-top: 20px; font-weight: bold;">Automatically redirecting to Cake Studio...</p>
+    </div>
+
+    <script>
+        let currentMethod = 'qr';
+        let configData = null;
+
+        function switchMethod(method) {
+            currentMethod = method;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            document.querySelectorAll('.method-panel').forEach(panel => panel.style.display = 'none');
+            document.getElementById(`panel-${method}`).style.display = 'block';
+
+            const submitBtn = document.getElementById('submitPayBtn');
+            if(method === 'cash') {
+                submitBtn.innerHTML = "<span>📝</span> Book Order (Cash on Delivery)";
+            } else {
+                submitBtn.innerHTML = "<span>🔒</span> Secure Pay Amount";
+            }
+
+            toggleRequiredFields(method);
+        }
+
+        function toggleRequiredFields(method) {
+            const upiInput = document.getElementById('upiIdInput');
+            const cardName = document.getElementById('cardName');
+            const cardNum = document.getElementById('cardNumber');
+            const cardExp = document.getElementById('cardExpiry');
+            const cardCvv = document.getElementById('cardCvv');
+
+            upiInput.required = method === 'upi';
+            cardName.required = method === 'card';
+            cardNum.required = method === 'card';
+            cardExp.required = method === 'card';
+            cardCvv.required = method === 'card';
+        }
+
+        window.onload = function() {
+            const activeStudioConfig = localStorage.getItem('activeCakeConfig');
+            if(activeStudioConfig) {
+                configData = JSON.parse(activeStudioConfig);
+                document.getElementById('payableAmount').innerText = `₹${configData.price}`;
+                document.getElementById('summaryTitle').innerText = configData.flavor;
+                document.getElementById('summaryMeta').innerText = `${configData.tiers} | ${configData.topping}`;
+            } else {
+                alert("Koi active checkout session nahi mila!");
+                window.location.href = "studio.html";
+            }
+            toggleRequiredFields('qr');
+        };
+
+        function processPayment(event) {
+            event.preventDefault();
+            
+            const btn = document.getElementById('submitPayBtn');
+            btn.disabled = true;
+            btn.innerHTML = currentMethod === 'cash' ? "⌛ Booking Your Order..." : "⌛ Processing Secure Transaction...";
+            btn.style.background = "#bc9396";
+
+            setTimeout(() => {
+                let masterOrders = JSON.parse(localStorage.getItem('customOrders')) || [];
+                let randomId = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+
+                let initialStatus = (currentMethod === 'cash') ? "Cash Pending" : "Baking";
+
+                let newOrderRow = {
+                    id: randomId,
+                    flavor: configData.flavor,
+                    tiers: configData.tiers,
+                    topping: configData.topping,
+                    price: configData.price,
+                    orderTime: new Date().toLocaleString(),
+                    deliveryStatus: initialStatus,
+                    deliveryTime: "-",
+                    paymentMethod: currentMethod === 'cash' ? "Cash" : "Online"
+                };
+
+                masterOrders.push(newOrderRow);
+                localStorage.setItem('customOrders', JSON.stringify(masterOrders));
+
+                if(configData && configData.isCart) {
+                    localStorage.setItem('customerCartSession', JSON.stringify([]));
+                }
+
+                // CHANGED: Dynamic status message logic according to the payment method and dynamic redirect with Order ID
+                if(currentMethod === 'cash') {
+                    document.getElementById('successMsgTitle').innerText = "Order Confirmed! 📦";
+                    document.getElementById('successMsgDesc').innerText = `Aapka COD order register kar liya gaya hai! Aapka Order ID hai: ${randomId}. Delivery ke waqt payment taiyar rakhein!`;
+                } else {
+                    document.getElementById('successMsgTitle').innerText = "Order Confirmed! 🎉";
+                    document.getElementById('successMsgDesc').innerText = `Aapka order successful register ho chuka hai! Aapka Order ID hai: ${randomId}. Isko use karke track karein.`;
+                }
+
+                document.getElementById('successOverlay').classList.add('show');
+                localStorage.removeItem('activeCakeConfig');
+
+                setTimeout(() => {
+                    // Dynamic redirecting to track.html along with query params parameter
+                    window.location.href = `track.html?id=${randomId}`;
+                }, 4500); // 4.5 seconds buffer text visible area
+
+            }, 2000);
+        }
+
+        document.getElementById('cardNumber').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+        document.getElementById('cardExpiry').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{2})/, '$1/').trim();
+        });
+    </script>
+</body>
+</html>
